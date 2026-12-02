@@ -64,3 +64,134 @@
   .explainer-node { font-size: .73rem; }
   .explainer-description { min-height: 4.65em; }
 }
+
+/* Portrait and the layered surfaces used by the project walkthroughs. */
+.hero-layout { align-items: stretch; }
+.hero-actions { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 1.75rem); margin-top: 1.65rem; }
+.hero-actions .button { margin: 0; }
+.hero-linkedin { display: inline-flex; align-items: center; min-height: 44px; color: var(--cobalt); font-weight: 650; }
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background: radial-gradient(ellipse at 60% 33%, #3e64c8 0, #183879 41%, #091e48 83%);
+  border: 1px solid #5574aa;
+}
+.hero-portrait::before, .hero-portrait::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.hero-portrait::before {
+  inset: 0;
+  background-image: linear-gradient(#bdceff28 1px, transparent 1px), linear-gradient(90deg, #bdceff28 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at 54% 47%, #000, transparent 84%);
+}
+.hero-portrait::after {
+  inset: 0;
+  background: linear-gradient(122deg, transparent 25%, #b4d1ff44 49%, transparent 61%);
+  transform: translateX(-110%);
+  animation: portrait-light 1.6s .35s var(--ease) both;
+}
+.portrait-orbit {
+  position: absolute;
+  width: min(94%, 540px);
+  aspect-ratio: 1;
+  border: 1px solid #a3bbff7a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 14px #c7d8ff17, 0 0 0 15px #d5e1ff2f;
+  transform: rotate(-29deg) scaleY(.83);
+}
+.portrait-window {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: min(84%, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #dbe6ff;
+  background: #213f7f;
+  box-shadow: 0 24px 60px #030d34b3, 0 0 46px #a9c4ff45;
+  animation: portrait-arrive .95s var(--ease) both;
+}
+.portrait-window img {
+  position: absolute;
+  max-width: none;
+  width: 141%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-45.6%, -53.05%);
+}
+@keyframes portrait-arrive {
+  from { opacity: .1; transform: translateY(16px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes portrait-light {
+  to { transform: translateX(110%); }
+}
+@media (max-width: 800px) {
+  .hero-portrait { min-height: 330px; padding-block: 1.65rem; }
+  .portrait-window { width: min(76%, 350px); }
+  .portrait-orbit { width: min(88%, 440px); }
+}
+@media (max-width: 400px) { .hero-portrait { min-height: 280px; } }
+
+.project-list > details[open] .project-body { animation: project-arrive .4s var(--ease) both; }
+@keyframes project-arrive {
+  from { opacity: .2; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+.explainer {
+  background: radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--signal) 21%, transparent), transparent 68%), var(--panel);
+  box-shadow: 0 8px 26px #12224426;
+}
+.explainer-map {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--signal) 10%, transparent), transparent 68%);
+  border: 1px solid #6080a763;
+}
+.explainer-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#bed7ff22 1px, transparent 1px), linear-gradient(90deg, #bed7ff22 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse, #000, transparent 100%);
+}
+.explainer-node {
+  translate: 0 2px;
+  transition: background 240ms var(--ease), border-color 220ms var(--ease), box-shadow 350ms var(--ease), translate 330ms var(--ease);
+}
+.explainer-node.is-active {
+  translate: 0 0;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--signal) 32%, #06152d), 0 0 22px color-mix(in srgb, var(--signal) 36%, transparent);
+}
+.explainer-steps {
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  background: #10294c;
+  border: 1px solid #7793b3;
+}
+.explainer-steps::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  background: var(--signal);
+  transform: translateX(calc(var(--selected-step, 0) * 100%));
+  transition: transform 310ms var(--ease);
+}
+.explainer-steps button { background: transparent; border-color: transparent; }
+.explainer-steps button:not(:first-child) { border-left-color: #7793b3; }
+.explainer-steps button[aria-pressed="true"] { background: transparent; }
+.explainer-steps button[aria-pressed="false"]:hover { background: #b3c7ec22; }

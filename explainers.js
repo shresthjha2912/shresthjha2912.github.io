@@ -111,7 +111,7 @@ function mountExplainer(host) {
     return button;
   });
 
-  function draw(progress = 0) {
+  function draw(progress = 1) {
     if (!context || !width || !height) return;
     const selected = project.steps[current][3];
     context.clearRect(0, 0, width, height);
@@ -122,23 +122,30 @@ function mountExplainer(host) {
         context.lineWidth = active ? 2 : 1;
         context.beginPath();
         context.moveTo(ax, ay);
-        context.lineTo(bx, by);
+        const delay = selected.indexOf(index) * .17;
+        const timing = active ? Math.max(0, Math.min(1, (progress - delay) / .66)) : 1;
+        const eased = 1 - (1 - timing) ** 2;
+        const tipX = ax + (bx - ax) * eased;
+        const tipY = ay + (by - ay) * eased;
+        context.lineTo(tipX, tipY);
         context.stroke();
-        if (!active) return;
+        if (!active || timing === 0) return;
 
         const angle = Math.atan2(by - ay, bx - ax);
         context.beginPath();
-        context.moveTo(bx - 5 * Math.cos(angle - .52), by - 5 * Math.sin(angle - .52));
-        context.lineTo(bx, by);
-        context.lineTo(bx - 5 * Math.cos(angle + .52), by - 5 * Math.sin(angle + .52));
+        context.moveTo(tipX - 5 * Math.cos(angle - .52), tipY - 5 * Math.sin(angle - .52));
+        context.lineTo(tipX, tipY);
+        context.lineTo(tipX - 5 * Math.cos(angle + .52), tipY - 5 * Math.sin(angle + .52));
         context.stroke();
 
-        const timing = selected.length === 1 ? progress : progress * 1.45 - selected.indexOf(index) * .2;
         if (timing <= 0 || timing >= 1) return;
         context.beginPath();
-        context.arc(ax + (bx - ax) * timing, ay + (by - ay) * timing, 3, 0, 2 * Math.PI);
+        context.arc(tipX, tipY, 3, 0, 2 * Math.PI);
+        context.shadowBlur = 10;
+        context.shadowColor = project.hue;
         context.fillStyle = '#fff';
         context.fill();
+        context.shadowBlur = 0;
       });
     }
   }
@@ -149,8 +156,13 @@ function mountExplainer(host) {
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     nodes.forEach((node, i) => node.classList.toggle('is-active', active.includes(i)));
     description.textContent = copy;
+    stepList.style.setProperty('--selected-step', index);
+    description.getAnimations().forEach(animation => animation.cancel());
+    if (!reducedMotion.matches) {
+      description.animate([{opacity: .25, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}], {duration: 280, easing: 'ease-out'});
+    }
     cancelAnimationFrame(frame);
-    draw();
+    draw(reducedMotion.matches ? 1 : 0);
     if (reducedMotion.matches) return;
     const started = performance.now();
     function animate(now) {
@@ -223,7 +235,6 @@ function mountExplainer(host) {
     }
   });
   host.replaceChildren(graphic);
-  host.classList.remove('pipeline');
   select(0);
 }
 

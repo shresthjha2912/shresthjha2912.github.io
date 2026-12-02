@@ -13,8 +13,8 @@
 <script type="module" src="./taste-moments.js"></script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./explainers.css">
-<script type="module" src="./explainers.js"></script>
+<link rel="stylesheet" href="./explainers.css?v=layers-1">
+<script type="module" src="./explainers.js?v=layers-1"></script>
 <title>Shresth Jha · Engineering Portfolio</title>
 </head>
 <body id="top">
@@ -30,18 +30,15 @@
 <p class="eyebrow">Computer Science · IIT Kharagpur</p>
 <h1 id="intro">Shresth <span>Jha</span></h1>
 <p class="lead">I build systems that store, move, and search data.</p>
+<div class="hero-actions">
 <a class="btn btn--primary button" href="#work">Explore projects</a>
-</div>
-<div class="hero-visual" data-visual data-enter-media>
-<div class="app-frame">
-<div class="window"><p class="window-title">SolrScale architecture</p><a href="https://github.com/shresthjha2912/SolrScale_Distributed_DB">View code</a></div>
-<div class="pipeline" role="group" aria-label="SolrScale architecture" data-explainer="solr">
-<details class="stage" name="pipeline" open><summary><small>Storage</small><strong>HDFS</strong></summary><p>Three nodes store and replicate the source data.</p></details>
-<details class="stage" name="pipeline"><summary><small>Processing</small><strong>MapReduce</strong></summary><p>Two jobs clean the source data and convert it to JSON.</p></details>
-<details class="stage" name="pipeline"><summary><small>Search</small><strong>SolrCloud</strong></summary><p>Four nodes serve queries from a Next.js app.</p></details>
+<a class="hero-linkedin" href="https://in.linkedin.com/in/shresth-jha29">LinkedIn</a>
 </div>
 </div>
-</div>
+<figure class="hero-portrait" data-enter-media>
+  <div class="portrait-orbit" aria-hidden="true"></div>
+  <div class="portrait-window"><img src="./portrait.webp" width="375" height="394" alt="Shresth Jha wearing a suit and red tie"></div>
+</figure>
 </div>
 </section>
 <section id="work" class="work section" aria-labelledby="work-title">
